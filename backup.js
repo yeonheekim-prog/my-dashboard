@@ -22,7 +22,7 @@
     var data = {};
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
-      if (!SKIP[k]) data[k] = localStorage.getItem(k);
+      if (!SKIP[k] && k.indexOf("nickSync_") !== 0) data[k] = localStorage.getItem(k);
     }
     return data;
   }
